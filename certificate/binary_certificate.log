@@ -1,0 +1,6 @@
+{'index': 0, 'radius': '1e-13', 'included': True, 'contraction_upper': 0.0003880945684250259, 'positive_hessian': True, 'determinant_lower': 0.026413811970531168, 'eigenvalue_lower': 1.2440895268303793e-05}
+{'index': 1, 'radius': '1e-13', 'included': True, 'contraction_upper': 0.0020557560880546306, 'positive_hessian': True, 'determinant_lower': 0.0038954109402823136, 'eigenvalue_lower': 2.139520414657293e-06}
+{'index': 2, 'radius': '1e-13', 'included': True, 'contraction_upper': 0.0003119156560111738, 'positive_hessian': True, 'determinant_lower': 0.020135987377808286, 'eigenvalue_lower': 1.336021490609452e-05}
+{'index': 3, 'radius': '1e-13', 'included': True, 'contraction_upper': 8.21991668978907e-21, 'positive_hessian': True, 'determinant_lower': 1.0, 'eigenvalue_lower': 0.5}
+{'index': 4, 'radius': '1e-13', 'included': True, 'contraction_upper': 6.944217207043518e-21, 'positive_hessian': True, 'determinant_lower': 1.0, 'eigenvalue_lower': 0.5}
+PASS: 5 disjoint boxes each contain a unique strict local minimum; seconds 0.03277735900019252

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software and the accompanying manuscript when using these results."
+title: "Five Minima from Three Gaussian Kernels: Reproducibility Package"
+type: software
+authors:
+  - family-names: Merenda
+    given-names: Domenic
+    affiliation: Institute for Mathematical and Computational Inquiry (IMCI)
+version: "1.0.0"
+doi: "10.5281/zenodo.24848251"
+repository-code: "https://github.com/imci-research/dmerenda-2026-five-minima"
+url: "https://github.com/imci-research/dmerenda-2026-five-minima"

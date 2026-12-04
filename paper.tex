@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Five Minima from Three Gaussian Kernels: On the Complexity of Quantum Clustering Potentials},
+ pdfauthor={Domenic Merenda},
+ pdfsubject={Quantum clustering potentials},
+ pdfkeywords={quantum clustering, Gaussian mixtures, local minima, interval arithmetic, Pfaffian bounds, functional transcendence}}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\title{Five Minima from Three Gaussian Kernels:\\On the Complexity of Quantum Clustering Potentials}
+\author{Domenic Merenda\\[0.35em]
+\small Institute for Mathematical and Computational Inquiry (IMCI)\\
+\small \href{mailto:dmerenda@imci-research.org}{\texttt{dmerenda@imci-research.org}}}
+\date{4 December 2026\\[0.3em]
+\small DOI: \href{https://doi.org/10.5281/zenodo.24847041}{10.5281/zenodo.24847041}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the local minima of quantum potentials associated with finite mixtures of isotropic Gaussians. An explicit mixture of three positively weighted Gaussian kernels in the plane has at least five nondegenerate quantum-potential minima and exactly two density modes. Rational interval arithmetic certifies the minima, and we prove the density-mode count analytically. The construction shows that the sharp four-mode bound for three homoscedastic Gaussian components does not extend to their quantum potentials. We prove finiteness of the stationary set for configurations of affine dimension at most three and for configurations with at most one affine dependence. For three kernels, we obtain an upper bound of 441 local minima, including degenerate minima. We also establish a sharp diameter threshold for convex-hull containment of stationary points and characterize the equilateral case, yielding strongly log-concave mixtures with exponentially many quantum-potential minima.
+\end{abstract}
+\noindent\textbf{Keywords:} quantum clustering; Gaussian mixtures; local minima; interval arithmetic; critical points; Pfaffian bounds; functional transcendence.
+
+\section{Introduction}
+Quantum clustering (QC), introduced by Horn and Gottlieb \cite{horn,prl}, constructs a potential from a Gaussian sum interpreted as the wavefunction of a Schr\"odinger operator. Local minima of this potential determine candidate cluster centers. Maignan and Scott \cite{maignan} studied the problem of finding these minima, deriving a small-square uniqueness result and exponential-polynomial formulations. Here we study quantitative differences between the extrema of the Gaussian mixture and those of its quantum potential.
+
+For Gaussian mixture densities, Nguyen \cite{nguyen} derives bounds on the number of modes using Pfaffian theory. Wang \cite{wang} and Am\'endola and Rodriguez \cite{amendola} use functional transcendence to establish finiteness of critical sets. Okahara and Kobayashi \cite{okahara} prove that three Gaussian components with a common covariance have at most four modes, with at most three for right, obtuse or collinear configurations. A natural question is whether the same four-minimum bound holds for quantum potentials.
+
+The example below shows that it does not: three positively weighted Gaussian kernels forming an obtuse triangle yield at least five nondegenerate QC minima and exactly two density modes.
+
+\section{Model and differential identities}
+Let $a_1,\ldots,a_N\in\R^d$ and $w_i>0$. By scaling space, we normalize the common isotropic bandwidth to one. Define
+\begin{equation}
+ \psi(x)=\sum_{i=1}^{N} w_i e^{-\norm{x-a_i}^2/2},\quad
+ E_i(x)=\tfrac12\norm{x-a_i}^2,\quad
+ c_i=w_i e^{-\norm{a_i}^2/2}.
+\end{equation}
+The $c_i$ are effective exponential coefficients, not the original mixture weights. Write
+\begin{equation}
+ p_i(x)=\frac{c_i e^{a_i\cdot x}}{\sum_j c_j e^{a_j\cdot x}},\qquad
+ V(x)=\sum_i p_i(x) E_i(x)=\frac d2+\frac{\Delta\psi(x)}{2\psi(x)}.
+ \label{eq:model}
+\end{equation}
+The usual arbitrary additive energy constant has no effect on stationary points. Let $m=\E_p a$, $u_i=a_i-m$, $C=\Cov_p(a,a)$ and $\varepsilon_i=E_i-V$. Since $\nabla p_i=p_i u_i$ and $D m=C$, differentiation gives
+\begin{align}
+ \nabla V &= x-m+\sum_i p_i\varepsilon_i u_i, \label{eq:grad}\\
+ D^2V &= I+\sum_i p_i(\varepsilon_i-2)u_i u_i^{\mathsf T}. \label{eq:hess}
+\end{align}
+Indeed, $D\varepsilon_i=m-a_i-\Cov_p(a,E)$, $\sum_i p_i\varepsilon_i=0$ and $\sum_i p_i u_i=0$ cancel the remaining terms on differentiating \eqref{eq:grad}. In contrast,
+\begin{equation}
+ \nabla\log\psi=m-x,\qquad D^2\log\psi=C-I. \label{eq:density}
+\end{equation}
+At a QC stationary point, \eqref{eq:grad} becomes the signed barycentric identity
+\begin{equation}
+ x=\sum_i\xi_i a_i,\qquad \xi_i=p_i(1+V-E_i),\qquad\sum_i\xi_i=1. \label{eq:bary}
+\end{equation}
+If the centers lie in an affine subspace $S$, write $x=y+z$ after translating and taking orthogonal coordinates along and perpendicular to $S$. The potential separates into $V_S(y)+\norm{z}^2/2$. This gives a bijection of stationary points and local minima between the original and affine-reduced problems. Coincident centers may be merged by adding their weights.
+
+\section{An explicit five-minimum configuration}
+\begin{theorem}[Five minima, two density modes]\label{thm:five}
+There exists a three-component positively weighted unit-bandwidth Gaussian mixture in $\R^2$ with at least five distinct nondegenerate QC minima and exactly two density modes. The centers form an obtuse, noncollinear triangle, and three of the certified QC minima lie outside its convex hull. The five-minimum lower bound holds in every ambient dimension $d\ge2$ and is attained on an open set of parameters.
+\end{theorem}
+\noindent Table~\ref{tab:params} gives the parameters as exact terminating decimals. The original weights are defined by $w_i=c_i\exp(\norm{a_i}^2/2)$; a common scaling of the weights is immaterial. The normalized original weights are approximately $1.66\times10^{-50},\ 0.9999993836,$ and $6.16\times10^{-7}$, respectively.
+\begin{table}[htbp]
+ \centering
+ \caption{Parameters of the three-kernel example at unit bandwidth.}
+ \label{tab:params}
+ \begin{tabular}{crrr}
+ \toprule
+ $i$ & $a_{i,1}$ & $a_{i,2}$ & $c_i$\\
+ \midrule
+ 1 & 2.6371070422 & $-5.0433451219$ & 0.1129236450\\
+ 2 & 2.7620132687 & $-15.8743291852$ & 0.3091910748\\
+ 3 & 3.2151114737 & 14.8133896401 & 0.5778852802\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+\subsection{Existence and positive-definiteness certificates}
+We use rectangular boxes with exact rational centers $b$ listed in Table~\ref{tab:cert} and common half-width $r=10^{-13}$. The stationary points need not coincide with the box centers.
+\begin{table}[htbp]
+ \centering
+ \small
+ \caption{Five disjoint boxes and conservative exact bounds from the rational-grid verifier. The last two columns bound $\norm{I-QD^2V}_\infty$ from above and the smallest Hessian eigenvalue from below, throughout each box.}
+ \label{tab:cert}
+ \begin{tabular}{crrrr}
+ \toprule
+ Box & $b_1$ & $b_2$ & contraction & $\lambda_{\min}$\\
+ \midrule
+ 1 & $-0.397161772055247$ & $0.000950956738690$ & $0.0053$ & $1.2\cdot10^{-5}$\\
+ 2 & $0.000150229547827$ & $-0.000000194473636$ & $0.0332$ & $2\cdot10^{-6}$\\
+ 3 & $0.412475442811198$ & $0.000016160807094$ & $0.0059$ & $1.3\cdot10^{-5}$\\
+ 4 & $2.762013268700000$ & $-15.874329185200000$ & $10^{-6}$ & $0.49$\\
+ 5 & $3.215111473700000$ & $14.813389640100000$ & $10^{-6}$ & $0.49$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{lemma}[Box certificate]\label{lem:box}
+Let $B=b+[-r,r]^2$, and let $Q$ be an invertible constant matrix. Suppose interval enclosures $G_0$ of $\nabla V(b)$ and $H_B$ of $D^2 V(B)$ satisfy
+\begin{equation}
+ -QG_0+(I-QH_B)[-r,r]^2\subset(-r,r)^2,
+ \qquad \sup_{H\in H_B}\norm{I-QH}_\infty<1.
+ \label{eq:banach}
+\end{equation}
+If additionally $H_{11}>0$ and $\det H>0$ for every actual Hessian on $B$, then $B$ contains exactly one stationary point, which is a strict nondegenerate minimum.
+\end{lemma}
+\begin{proof}
+The map $T(x)=x-Q\nabla V(x)$ sends $B$ into its interior by the integral mean-value formula and is a contraction in the maximum norm by the second inequality. Banach's theorem gives a unique fixed point. Invertibility of $Q$ implies stationarity. Sylvester's criterion gives positive definiteness of the actual Hessian.\end{proof}
+
+Two separate implementations verify \eqref{eq:banach} and positive definiteness. The first uses integer endpoints on a binary grid of mesh $2^{-384}$ and equations \eqref{eq:grad}--\eqref{eq:hess}. The second uses rational endpoints rounded outward on a decimal grid of mesh $10^{-100}$ and differentiates the quotient directly, as follows. Put $r_i=c_i e^{a_i\cdot x-\tau}$, with constant shift $\tau$ chosen at the box center, and let
+\[
+ Z=\sum_i r_i,\quad A_i=\norm{a_i}^2/2,\quad U=\sum_i r_i(A_i-a_i\cdot x),\quad f=U/Z.
+\]
+Then $V=\norm{x}^2/2+f$ and
+\begin{align*}
+ U_j&=\sum_i r_i a_{i,j}(A_i-a_i\cdot x-1), & Z_j&=\sum_i r_i a_{i,j},\\
+ U_{jk}&=\sum_i r_i a_{i,j}a_{i,k}(A_i-a_i\cdot x-2), & Z_{jk}&=\sum_i r_i a_{i,j}a_{i,k},\\
+ f_j&=(U_j-f Z_j)/Z, & f_{jk}&=(U_{jk}-f Z_{jk}-f_jZ_k-f_kZ_j)/Z.
+\end{align*}
+The second verifier sets $Q$ to the exact rational inverse of the midpoint Hessian enclosure at $b$. For a nonnegative exponential argument, repeated halving gives $0\le z\le 1/16$. The exact Taylor sum through order 80 has remainder at most $2z^{81}/81!$, by comparison of the positive tail with a geometric series. The resulting rational interval is squared repeatedly with outward rounding. Negative arguments are handled by reciprocation, and general intervals by monotonicity of the exponential. Each arithmetic operation is rounded outward with integer floor or ceiling division. All decision inequalities, including those in Table~\ref{tab:cert}, use exact rational comparisons. The eigenvalue lower bounds use $\det H/\operatorname{tr}H\le\lambda_{\min}(H)$ for positive definite $2\times2$ matrices.
+
+Both implementations verify the hypotheses of Lemma~\ref{lem:box} and pairwise disjointness for the five boxes. Thus there are at least five distinct strict minima.
+
+
+
+\subsection{The same mixture has exactly two density modes}\label{sec:two}
+At a density mode, \eqref{eq:density} requires $x=m(x)$ and $C\preceq I$. Thus $x$ belongs to the convex hull. In particular $x_1>0$. Let $0<t<1$ be such that $a_{1,2}=(1-t)a_{2,2}+t a_{3,2}$. The exact data satisfy $a_{1,1}<\min(a_{2,1},a_{3,1})$ and $2c_1<\min(c_2,c_3)$. Hence, with $R_i=c_i e^{a_i\cdot x}$,
+\[
+ R_1<\tfrac12 R_2^{1-t}R_3^t\le\tfrac12\max(R_2,R_3)\le\tfrac12(R_2+R_3),
+ \qquad p_1<\tfrac13.
+\]
+The second-coordinate gaps satisfy $|a_{1,2}-a_{j,2}|>10$ for $j=2,3$ and $|a_{2,2}-a_{3,2}|>30$. Since
+\[
+ C_{22}=\sum_{i<j}p_ip_j(a_{i,2}-a_{j,2})^2\le1,
+\]
+we have $p_2p_3<1/900$. With $j\in\{2,3\}$ maximizing $p_j$, we get $p_j>1/3$; the other extreme responsibility is less than $1/300$ and $p_1<3/100$. Therefore $p_j>29/30$. The exact diameter is less than 31, so
+\[
+ \norm{x-a_j}\le(1-p_j)\max_i\norm{a_i-a_j}<31/30<2.
+\]
+Every density mode lies in one of the disjoint radius-two balls $B_j$ about $a_2,a_3$.
+
+For $i\ne j$ and $j\in\{2,3\}$, exact rational comparisons show $(a_i-a_j)\cdot a_j<-160$ and $c_i/c_j<2$. Thus throughout $B_j$,
+\[
+ (a_i-a_j)\cdot x<-160+2\cdot31<-90,
+ \qquad p_i\le R_i/R_j<2e^{-90}.
+\]
+Consequently $\norm{m(x)-a_j}<4\cdot31e^{-90}<2$ and
+\[
+ \norm{D m(x)}_2=\norm{C(x)}_2\le\sum_i p_i\norm{a_i-a_j}^2
+ <4\cdot31^2e^{-90}<\tfrac12.
+\]
+The mean map sends each closed ball into itself and is a contraction. It has exactly one fixed point in each, and \eqref{eq:density} makes both fixed points strict nondegenerate density maxima. This exhausts the density modes. All geometric and coefficient comparisons in this argument are verified by the supplied exact-rational script; the final estimates use only $e>2$.
+
+Finally, the angle at $a_1$ is obtuse by an exact negative dot product. The three central boxes have first coordinates less than $0.5$, whereas the smallest first coordinate of any center exceeds $2.6$; thus they are exterior. The five positive definite Hessians imply persistence by the implicit-function theorem. Orthogonal embedding separates a transverse quadratic term for QC and a transverse Gaussian factor for the density. This completes Theorem~\ref{thm:five}.
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=\linewidth]{figure/five_minima_counterexample.pdf}
+ \caption{Left: kernel centers and five certified minima. Right: potential along the numerically computed local transverse-minimum branch. The saddle markers are numerical; potential differences are evaluated at high precision.}
+ \label{fig:witness}
+\end{figure}
+
+\begin{corollary}[Cartesian product construction]\label{cor:product}
+For every $k\ge1$, there exists a positively weighted mixture with common isotropic bandwidth of $3^k$ Gaussian kernels in $\R^{2k}$ with exactly $2^k$ density modes and at least $5^k$ nondegenerate QC minima.
+\end{corollary}
+\begin{proof}
+Take $k$ Cartesian copies of the example. The wavefunction is a product, with positive product weights; its logarithm is additive. The Laplacian divided by the product likewise separates into a sum of the individual Laplacian ratios. Thus density modes and QC minima multiply. Nondegeneracy follows from the block diagonal Hessians. The product construction itself is standard in mode-counting arguments, including \cite{nguyen}.\end{proof}
+
+\section{Stationary-point localization and finiteness}
+Set $A_i=\norm{a_i}^2/2$, so $V=\norm{x}^2/2+\E_p[A_i-x\cdot a_i]$. Coercivity follows immediately, but coercivity alone does not guarantee a bounded stationary set. The following uniform radial estimate supplies the additional fact.
+\begin{theorem}[Stationary localization]\label{thm:local}
+Let $R=\max_i\norm{a_i}$, $W=\max_i\log c_i-\min_i\log c_i$, $\Delta_A=\max_i A_i-\min_i A_i$, and $B=2\sqrt{N-1}/e+W/2$. Every stationary point satisfies
+\[
+ \norm{x}\le\frac{R+\sqrt{R^2+4B^2+2\Delta_A B}}{2}.
+\]
+The gradient points strictly outward on sufficiently large spheres, uniformly for bounded linear tilts of the potential.
+\end{theorem}
+\begin{proof}
+Write $s_i=x\cdot a_i$ and let $d_i=\max_j(\log c_j+s_j)-\log c_i-s_i\ge0$. At least one $d_i=0$, and $p_i\le e^{-d_i}$. Since $\max_{t\ge0}t^2e^{-t}=4/e^2$, $\E_p d_i^2\le4(N-1)/e^2$. The triangle inequality for standard deviations and the variance bound by one quarter of squared range yield $\sqrt{\Var_p(s)}\le B$. Differentiation gives
+\begin{align*}
+ x\cdot\nabla V&=\norm{x}^2-\E_p s+\Cov_p(A,s)-\Var_p(s)\\
+ &\ge\norm{x}^2-R\norm{x}-\Delta_A B/2-B^2.
+\end{align*}
+Solving the quadratic inequality at a stationary point proves the bound. A linear tilt subtracts at most a constant times $\norm{x}$ from the displayed lower bound.\end{proof}
+
+For finiteness, we use the one-parameter functional-transcendence consequence of Ax's theorem \cite{ax}, as in the recent Gaussian density results \cite{wang,amendola}: if $k\ge1$ and analytic germs $h_1,\ldots,h_k$ are linearly independent over $\mathbb Q$ modulo constants, then
+\begin{equation}
+ \trdeg_{\C}\C(h_1,\ldots,h_k,e^{h_1},\ldots,e^{h_k})\ge k+1.\label{eq:ax}
+\end{equation}
+\begin{theorem}[Finiteness in low affine dimension]\label{thm:lowdim}
+For any finite positive Gaussian mixture of affine dimension at most three, the QC stationary set is finite, including degenerate stationary points.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:local} the stationary set is compact and real analytic locally as a zero set. If infinite, real-analytic curve selection (see \cite{curve,wang}) gives a nonconstant real-analytic stationary arc. Work in its field of complex meromorphic germs. Let $S$ be the affine span of the arc, of dimension $s$. A one-dimensional arc is impossible: restriction to its line would have identically zero derivative by analyticity, contradicting coercivity. Thus $s=2$ or $3$.
+
+Choose orthonormal coordinates $y$ on $S$. The restricted potential is $\norm{y}^2/2+\E_p[A_i-y\cdot b_i]$, with $b_i$ the projected centers and $A_i$ constants including any fixed orthogonal offsets. Its stationarity equations are
+\[
+ M(p)y=b(p),\quad M=I-C(p),\quad C=\Cov_p(b_i,b_i),\quad b(p)=\E_p b_i-\Cov_p(b_i,A_i).
+\]
+The log responsibility ratios are affine functions of $y$. Select a basis over $\mathbb Q$ of their classes modulo constants, rescaled so that each log responsibility ratio is an integer linear combination of $h_1,\ldots,h_k$ plus a constant. If $k=0$, all responsibilities are constant along the arc. Since the arc affinely spans $S$, the constant log ratios imply $b_i-b_j=0$ for every $i,j$. Thus $C=0$, $M=I$, and the stationary equation forces $y$ to be constant, a contradiction. Hence $k\ge1$.
+
+The affine identities defining the basis hold on all of $S$. Put $z_i=e^{h_i}$ and $K=\C(z_1,\ldots,z_k)$. The $h_i$ are real on the real arc, and all responsibilities are rational functions of the $z_i$ with real coefficients. Equation~\eqref{eq:ax} implies $\trdeg_\C K(y)\ge k+1$.
+
+If $M$ has full rank over the germ field, $y$ is rational over $K$, contradicting the lower bound. If $M$ is identically zero, $D_y m=C=I$ along the arc, where $m=\E_p b_i$. Therefore $y-m$ is constant along the arc and $y$ is again rational over $K$.
+
+For intermediate rank, $\det M=0$ supplies a nontrivial rational relation in the $z_i$. Indeed, on $S$ choose a generic ray along which all responsibility concentrates on the maximizers of one projected center. Ties at that center have identical projections, so $C\to0$ and $\det M\to1$. Thus the determinant rational expression is not identically zero and $\trdeg_\C K\le k-1$. If $\operatorname{rank} M=s-1$, at most one spatial coordinate is free over $K$, giving $\trdeg_\C K(y)\le k$.
+
+The only remaining case is $s=3$ and rank one. The linear equations leave at most two free spatial coordinates over $K$. But the constant stationary-arc energy
+\[
+ \norm{y}^2/2-m\cdot y+\E_p A_i=V_0
+\]
+is an additional polynomial relation. To see that it is nonzero over $K$, note that the entries of $M$ and $b$ belong to $K_{\R}=\R(z_1,\ldots,z_k)\subset K$, a field of real meromorphic germs. Permute coordinates and solve a nonzero row of the rank-one system over $K_{\R}$, obtaining $y_1=\alpha_0+\alpha_2y_2+\alpha_3y_3$, with $\alpha_j\in K_{\R}$. After substitution, the coefficient of $y_2^2$ in the energy equation is $(1+\alpha_2^2)/2$. It cannot vanish as a germ, since $\alpha_2$ is real at every real parameter value where it is finite. Thus at most one independent coordinate remains over $K$, and $\trdeg_\C K(y)\le(k-1)+1=k$, contradicting \eqref{eq:ax}. All rank cases are excluded.\end{proof}
+
+\begin{theorem}[Finiteness for near-simplex configurations]\label{thm:simplex}
+Let $N$ be the number of distinct centers and $d_0$ their affine dimension. If $N\le d_0+2$, the QC stationary set is finite, including degenerate stationary points.
+\end{theorem}
+\begin{proof}
+Reduce to the affine span of the centers and suppose a nonconstant analytic stationary arc exists. Let $S$ be its affine span, of dimension $s\ge2$ as above. Write $V=V_0$ on the arc and $B_i(x)=1+V_0-E_i(x)$. By \eqref{eq:bary} the signed barycentric coefficients are $\xi_i=p_i B_i$.
+
+If the centers are affinely independent, each $\xi_i=L_i(x)$ is affine in $x$. For every index $i$ with $B_i$ not identically zero on the arc, $p_i=L_i/B_i$ is rational in $x$. For the exceptional indices, $\xi_i\equiv0$. The arc lies in the affine hull of the nonexceptional centers. The log responsibility ratios among these centers span the affine linear forms modulo constants on $S$: the differences of their centers span a space containing the direction space of $S$. Choose $s$ ratios linearly independent over $\R$ modulo constants, hence also over $\mathbb Q$. Their exponentials are rational in $x$. The joint transcendence degree is at most $s$, in contradiction to \eqref{eq:ax}.
+
+For $N=d_0+2$, choose a nonzero affine dependence vector $\eta$ and an affine right inverse $L(x)$ of the barycentric map. All signed barycentric representations are $\xi_i=L_i(x)+\eta_i u$ for a scalar $u$. If some $B_i$ vanishes identically, then $\xi_i\equiv0$ for each such index. Since $\sum_i\xi_i=1$, the nonexceptional set is nonempty. The identity $x=\sum_i\xi_i a_i$ puts the entire arc in the affine hull of the nonexceptional centers, so that hull contains $S$. There are therefore at least $s+1$ nonexceptional centers. When any exceptional index has $\eta_i\ne0$, $u$ is rational in $x$. Otherwise, $B_i(x)=0$ is a nontrivial quadratic relation on $S$, reducing the transcendence degree of $x$ to at most $s-1$. In either case $\trdeg_\C\C(x,u)\le s$. The nonexceptional responsibility ratios are rational in $(x,u)$. Their logarithms, modulo constants, span the linear forms on $S$ because the differences of the nonexceptional centers span a space containing its direction space. Selecting $s$ log ratios independent over $\R$ modulo constants gives the same contradiction to \eqref{eq:ax} as in the affinely independent case.
+
+It remains to consider the case without exceptional indices. Normalization gives
+\[
+ u\sum_i\frac{\eta_i}{B_i(x)}=1-\sum_i\frac{L_i(x)}{B_i(x)}.
+\]
+If the coefficient of $u$ is nonzero as a germ, $u$ is rational in $x$. If it vanishes on the arc but is not identically zero as a rational function on $S$, there is a nontrivial polynomial relation on $S$, so $\trdeg_\C\C(x,u)\le s$ as before.
+
+In the final case the rational coefficient vanishes identically on $S$. In real orthonormal coordinates on $S$, the $B_i$ are quadratic polynomials with the same negative-definite leading part $-\norm{y}^2/2$. For $s\ge2$ they are irreducible over $\R$ (a product of real linear forms cannot have a definite quadratic leading part). Distinct such polynomials are coprime. Group identical $B_i$ and multiply the identity by the product of distinct denominators. Reduction modulo each denominator shows that the sum of the $\eta_i$ in each group is zero. Some group contains two indices $i,j$ of opposite nonzero dependence coefficients. Equality $B_i=B_j$ on $S$ implies equal projected centers and therefore a constant positive ratio $p_i/p_j=\rho$ on $S$. Then $L_i+\eta_i u=\rho(L_j+\eta_j u)$, which determines $u$ rationally since $\eta_i-\rho\eta_j\ne0$. All cases reduce to a joint transcendence degree at most $s$, contradicting \eqref{eq:ax}.\end{proof}
+\begin{corollary}
+Every configuration of at most six distinct positive Gaussian kernels has a finite QC stationary set, regardless of ambient dimension. In every class in Theorems~\ref{thm:lowdim} and \ref{thm:simplex}, all local minima are strict and isolated.
+\end{corollary}
+\begin{proof}
+If affine dimension is at most three, apply Theorem~\ref{thm:lowdim}. Otherwise $N\le6\le d_0+2$. A non-strict local minimum would have distinct accumulating points of equal value within a neighborhood where the potential is no smaller; these would themselves be local minima and stationary points, a contradiction.\end{proof}
+
+\section{A bound on the number of minima}
+Define $M_{\rm QC}(3,d)$ to be the supremum of the number of distinct local minima, including degenerate minima, for quantum potentials of three positively weighted kernels with common isotropic bandwidth in $\R^d$.
+\begin{theorem}\label{thm:upper}
+For all $d\ge2$, $5\le M_{\rm QC}(3,d)\le441$.
+\end{theorem}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:five}. For the upper bound, affine reduction and, if necessary, embedding of a line into a plane reduce to two variables. Divide responsibilities by the first exponential and let $z_i=(c_i/c_1)e^{(a_i-a_1)\cdot x}$ for $i=2,3$, $S=1+z_2+z_3$. The functions $z_2,z_3$ form a global Pfaffian chain of length $\ell=2$ and degree $\alpha=1$. Both equations $S^2(\nabla V-\delta)=0$ for a constant tilt vector $\delta$ are polynomials of total degree at most three in $(x,z_2,z_3)$. This follows directly by differentiating the quotient in Section 3: its denominator is $S^2$, while the numerator is at most quadratic in exponential variables and linear in $x$. Khovanskii's nondegenerate-zero bound \cite{khovanskii,lotz} for $n=2$, $\beta_1=\beta_2=3$ gives
+\[
+ 2^{\ell(\ell-1)/2}\beta_1\beta_2\left(\min(n,\ell)\alpha+\beta_1+\beta_2-n+1\right)^\ell=882.
+\]
+Multiplication by $S^2>0$ preserves nondegeneracy at a zero.
+
+By Theorem~\ref{thm:lowdim}, the original minima are finite and strict. Choose disjoint compact neighborhoods of all of them with strict boundary gaps. Any sufficiently small linear tilt preserves at least one minimum in each neighborhood. By Sard's theorem choose such a tilt for which $\delta$ is a regular value of $\nabla V$; all tilted stationary points are nondegenerate. Theorem~\ref{thm:local} gives outward-pointing gradient on a sufficiently large circle. If $m_*,s_*,q_*$ count the tilted minima, saddles and maxima, the planar index identity gives $m_*+q_*-s_*=1$. Hence $2(m_*+q_*)-1\le882$, and $m_*\le441$. The original minimum count is no larger.\end{proof}
+The argument follows Nguyen's Pfaffian and index method \cite{nguyen}, applied to the QC stationary equations. The upper bound is about 88 times the lower bound. Apart from ensuring that $S$ is positive, the estimate does not use the positivity of the weights to restrict the solutions, nor does it exploit the sparsity or coefficient relations of the stationary equations. A sharper count may follow from exploiting these additional restrictions.
+
+\section{A sharp convex-hull containment threshold}
+\begin{theorem}[Diameter threshold]\label{thm:hull}
+For an arbitrary finite positive Gaussian mixture of common isotropic bandwidth $\sigma$, if the diameter $D$ of its centers satisfies $D\le\sqrt2\,\sigma$, every QC stationary point lies in the relative interior of their convex hull. The threshold is sharp: for every $D>\sqrt2\,\sigma$ there is a two-kernel configuration of diameter $D$ with a local minimum outside that hull.
+\end{theorem}
+\begin{proof}
+Take $\sigma=1$ and assume at least two distinct centers; the one-center case is immediate. At a stationary point use \eqref{eq:bary}, and put $K_{ij}=1-\norm{a_i-a_j}^2/2$. The identity $\sum_j\xi_j\norm{a_i-a_j}^2=\norm{x-a_i}^2+\sum_j\xi_j\norm{a_j}^2-\norm{x}^2$ gives
+\[
+ \xi=\alpha p+\operatorname{diag}(p)K\xi,
+ \qquad \alpha=1-p^{\mathsf T}K\xi.
+\]
+If $D\le\sqrt2$, $K$ is entrywise nonnegative and $K_{ij}\le1$. All column sums of $A=\operatorname{diag}(p)K$ are strictly below one, since every center has at least one different center of positive responsibility. Thus the Neumann series for $(I-A)^{-1}$ is entrywise nonnegative. Let $v=(I-A)^{-1}p$, which is strictly positive. Normalization forces $\alpha=1/(\mathbf1^{\mathsf T}v)>0$, so $\xi$ is strictly positive. A strictly positive convex combination of all centers belongs to the relative interior.
+
+For sharpness take two one-dimensional centers $0,D$ with $D>\sqrt2$. Choose weights so that the first responsibility at $x=D$ is $p\in(0,1-2/D^2)$. Equation~\eqref{eq:grad} gives
+\[
+ V'(D)=Dp[1-(1-p)D^2/2]<0.
+\]
+For sufficiently large $x$, $V'(x)>0$ by Theorem~\ref{thm:local}. The potential therefore attains a local minimum beyond $D$. Restoring bandwidth by scaling proves the result.\end{proof}
+Maignan and Scott \cite{maignan} give a small-square uniqueness criterion; Theorem~\ref{thm:hull} instead concerns the location of stationary points.
+
+\section{The equilateral case}
+Consider three equal-weight equilateral centers with circumradius $R>0$ at unit bandwidth, centered at the origin. Define
+\[
+ \phi(u)=\frac{e^u-1}{e^u+2},\qquad h(u)=\frac32\left(\frac{\phi(u)}u+\phi'(u)\right),\qquad h(0)=1.
+\]
+\begin{theorem}\label{thm:equil}
+The function $h$ has a unique positive maximizer $u_*$ and $R_c=h(u_*)^{-1/2}\approx0.9513862532$. The number of QC local minima is one for $0<R\le R_c$, four for $R_c<R<1$, and three for $R\ge1$. Away from $R=R_c,1$, all stationary points are nondegenerate, and the respective counts (minima, saddles, maxima) are $(1,0,0)$, $(4,3,0)$, $(3,3,1)$.
+\end{theorem}
+\begin{proof}
+Let $s_i=x\cdot a_i$, $m_s=\E_p s$ and $Z=\sum_i e^{s_i}$. Since $\sum a_i=0$ and $\sum a_i a_i^{\mathsf T}=(3R^2/2)I$, stationarity \eqref{eq:bary} implies
+\[
+ e^{s_i}(1+s_i-m_s)-\gamma s_i=\text{constant independent of }i,
+ \qquad \gamma=\frac{2Z}{3R^2}>0.
+\]
+The derivative of the left-hand function of $s$ is $e^s(2+s-m_s)-\gamma$. It is negative for $s\le m_s-2$ and has exactly one zero thereafter because $e^s(2+s-m_s)$ increases strictly from zero to infinity on that interval. Thus each level has at most two distinct preimages. Every noncentral stationary point lies on a symmetry axis (two projections equal).
+
+On an axis write $x=r a_1/R$ with $r$ signed and $u=3Rr/2$. Then $m_s=rR\phi(u)$ and $V=(r^2+R^2)/2-rR\phi(u)$. Noncentral stationarity is equivalent to $R^{-2}=h(u)$, with axial curvature $-uR^2 h'(u)$ at such a point.
+
+\begin{samepage}
+Choose coordinates with $a_1=(R,0)$ and $a_{2,3}=(-R/2,\pm\sqrt3 R/2)$ to compute the transverse curvature. At $x=(r,0)$ the repeated projection is $s_b=-Rr/2$, and $p_2=p_3=e^{s_b}/Z$. The transverse component of $m$ is zero. Since all centers have norm $R$, $\varepsilon_i=E_i-V=m_s-s_i$. Substitution in \eqref{eq:hess} gives
+\begin{align*}
+ V_{yy}(r,0)
+ &=1+\sum_{i=2}^3 p_i(m_s-s_b-2)\frac{3R^2}{4}\\
+ &=1-\frac{3R^2}{2Z}e^{s_b}(2+s_b-m_s)\\
+ &=\frac{\gamma-e^{s_b}(2+s_b-m_s)}{\gamma}.
+\end{align*}
+\end{samepage}
+
+Reflection symmetry gives $V_{ry}=0$ on the axis. At a noncentral stationary point, the two distinct projections are the two preimages of the same level of the function $F(s)=e^s(1+s-m_s)-\gamma s$. Its derivative is strictly negative at the lower preimage and strictly positive at the upper one. Since $s_1-s_b=u$, the repeated projection is the lower preimage when $u>0$ and the upper one when $u<0$. Thus $V_{yy}=-F'(s_b)/\gamma$ is positive for $u>0$ and negative for $u<0$. The center Hessian is $(1-R^2)I$, by \eqref{eq:hess} and the equal-weight covariance $C=(R^2/2)I$.
+
+It remains to count the roots of $h(u)=R^{-2}$. For $u\ne0$, let $K(u)=u\phi'-\phi+u^2\phi''$, so $h'=3K/(2u^2)$ and $K'=3u\phi''+u^2\phi'''$. Direct differentiation gives
+\[
+ \phi''=\frac{3e^u(2-e^u)}{(e^u+2)^3},\qquad
+ \phi'''=\frac{3e^u(e^{2u}-8e^u+4)}{(e^u+2)^4}.
+\]
+For $u\le\log2$, $h$ is strictly increasing: $\phi(u)/u=\int_0^1\phi'(tu)\,\dd t$ has strictly positive derivative there and $\phi''(u)\ge0$. On $(\log2,\log7)$, $K'$ is strictly negative. At $u=\log7$, $u\phi'-\phi<2\cdot7/27-2/3<0$ and $\phi''<0$. Beyond this point $u\phi'-\phi$ decreases since its derivative is $u\phi''$, so $K<0$. This gives the unique positive maximizer, with $h\to0$ at both infinities. At $R=R_c$ the radial tangencies are not local extrema, because the radial derivative does not change sign. At $R=1$ the center is not a minimum: its cubic term is $-\tfrac12\E_{\rm unif}[(x\cdot a_i)^3]$, which is not identically zero. For $u<0$, the axial curvature $-uR^2h'(u)$ is positive and the transverse curvature is negative, so these points are saddles. For $u>0$, the transverse curvature is positive; roots on the increasing part of $h$ are saddles, and roots on its decreasing part are minima. Together with the center this gives the stated counts. The numerical threshold is obtained from $h'(u_*)=0$.\end{proof}
+
+\begin{corollary}[Uniform strong log-concavity with many QC minima]\label{cor:strong}
+For every $k\ge1$ there is an equal-weight mixture of $3^k$ Gaussian kernels in $\R^{2k}$ with one density mode, with $D^2\log\psi\preceq-(5/17)I$ everywhere, and with exactly $4^k$ nondegenerate QC minima.
+\end{corollary}
+\begin{proof}
+Take $R^2=16/17$. Since $h(\log2)=3/(8\log2)+9/16>17/16$ (use $\log2<3/4$), $R_c<R<1$, so Theorem~\ref{thm:equil} gives four minima. For each unit vector, the range of its projections on the centers is at most $\sqrt3 R$. Hence $C\preceq3R^2 I/4$ and \eqref{eq:density} gives $D^2\log\psi\preceq-(5/17)I$. The density is coercive in its negative logarithm and has a unique mode. Cartesian products preserve this uniform curvature constant, give $3^k$ equally weighted kernels and multiply the QC minimum counts.\end{proof}
+
+\section{Discussion and open problems}
+The five-minimum example has highly unequal weights and three shallow minima outside the convex hull. The example may contain further stationary points, and the number of minima need not equal the number of clusters returned by a particular implementation of QC. The sharp upper bound remains open, both for arbitrary positive weights and for three equal weights. Finiteness of the stationary set for general configurations of affine dimension at least four with two or more affine dependencies is also unresolved by the methods used here.
+
+\paragraph{Reproducibility.} The source archive contains the exact inputs, interval verifiers, geometric checks and plotting data.\\
+Code DOI: \href{https://doi.org/10.5281/zenodo.24848251}{10.5281/zenodo.24848251}.\\
+Repository: \url{https://github.com/imci-research/dmerenda-2026-five-minima}.\\
+From the \texttt{certificate} directory, run:
+\begin{verbatim}
+python3 verify_rational.py
+python3 check_geometry.py
+python3 certify_minima.py five_minima_short_boxes.json
+\end{verbatim}
+ The verification scripts require only the Python standard library. Verification failures raise exceptions even when Python optimization is enabled. The numerical bifurcation analysis used to find the example is not part of the proof.
+
+\paragraph{AI-use disclosure.} The manuscript was reviewed using ChatGPT and Google's Gemini. Both suggested revisions, which the author considered and incorporated where appropriate. The author takes responsibility for the final manuscript.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{horn} D. Horn and A. Gottlieb, \emph{The method of quantum clustering}, Advances in Neural Information Processing Systems 14 (2001). \href{https://papers.nips.cc/paper_files/paper/2001/hash/3e9e39fed3b8369ed940f52cf300cf88-Abstract.html}{NeurIPS proceedings}.
+\bibitem{prl} D. Horn and A. Gottlieb, \emph{Algorithm for data clustering in pattern recognition problems based on quantum mechanics}, Physical Review Letters 88 (2002), 018702. \href{https://doi.org/10.1103/PhysRevLett.88.018702}{doi:10.1103/PhysRevLett.88.018702}.
+\bibitem{maignan} A. Maignan and T. Scott, \emph{A comprehensive analysis of quantum clustering: finding all the potential minima}, International Journal of Data Mining \& Knowledge Management Process 11(1) (2021). \href{https://aircconline.com/abstract/ijdkp/v11n1/11121ijdkp03.html}{Journal abstract}. See also their 2020 conference paper, \href{https://doi.org/10.5121/csit.2020.101914}{doi:10.5121/csit.2020.101914}.
+\bibitem{nguyen} H. D. Nguyen, \emph{Bounds on the number of modes of a Gaussian mixture density}, \href{https://arxiv.org/abs/2605.15531}{arXiv:2605.15531} (2026).
+\bibitem{wang} H. Wang, \emph{On finite Gaussian mixtures: finiteness of the number of modes and an application to NPMLE}, \href{https://arxiv.org/abs/2608.16675}{arXiv:2608.16675} (2026).
+\bibitem{amendola} C. Am\'endola and J. I. Rodriguez, \emph{A ridgeline correspondence criterion: the number of modes of a Gaussian mixture is finite}, \href{https://arxiv.org/abs/2608.28558}{arXiv:2608.28558} (2026).
+\bibitem{okahara} R. Okahara and K. Kobayashi, \emph{Three homoscedastic Gaussian components have at most four modes}, \href{https://arxiv.org/abs/2610.15369}{arXiv:2610.15369} (2026).
+\bibitem{ax} J. Ax, \emph{On Schanuel's conjectures}, Annals of Mathematics 93 (1971), 252--268. \href{https://doi.org/10.2307/1970774}{doi:10.2307/1970774}.
+\bibitem{curve} E. Bierstone and P. D. Milman, \emph{Semianalytic and subanalytic sets}, Publications Math\'ematiques de l\'IH\'ES 67 (1988), 5--42. \href{https://doi.org/10.1007/BF02699126}{doi:10.1007/BF02699126}.
+\bibitem{khovanskii} A. G. Khovanskii, \emph{Fewnomials}, Translations of Mathematical Monographs, vol. 88, American Mathematical Society, 1991, Sec. 3.12.
+\bibitem{lotz} M. Lotz and A. Natarajan, \emph{Khovanskii's Bezout-type theorem for Pfaffian functions: a self-contained proof, and applications}, \href{https://arxiv.org/abs/2607.29267}{arXiv:2607.29267} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,16 @@
+PASS: three planar centers
+PASS: positive normalized effective coefficients
+PASS: first coordinates
+PASS: second coordinate ordering
+PASS: coefficient dominance for kernel 1
+PASS: ratios of extreme coefficients
+PASS: vertical gaps
+PASS: distance 1,2 less than 31
+PASS: distance 1,3 less than 31
+PASS: distance 2,3 less than 31
+PASS: (a1-a2) dot a2 < -160
+PASS: (a3-a2) dot a2 < -160
+PASS: (a1-a3) dot a3 < -160
+PASS: (a2-a3) dot a3 < -160
+PASS: obtuse angle at kernel 1
+PASS: strict mean-map contraction and self-map bounds
